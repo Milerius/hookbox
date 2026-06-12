@@ -201,7 +201,7 @@ jobs:
           cat lcov-server.info lcov-verify.info > lcov.info 2>/dev/null || true
         env:
           DATABASE_URL: postgres://hookbox:hookbox@localhost:5432/hookbox_test
-      - uses: codecov/codecov-action@v6
+      - uses: codecov/codecov-action@v7
         with:
           files: codecov.json
           fail_ci_if_error: false
