@@ -18,7 +18,7 @@ jobs:
     name: Format
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt
@@ -31,7 +31,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install system deps (rdkafka build)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y cmake libcurl4-openssl-dev
@@ -48,7 +48,7 @@ jobs:
       matrix:
         os: [ubuntu-latest, macos-latest]
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install system deps (rdkafka build)
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y cmake libcurl4-openssl-dev
@@ -78,7 +78,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install system deps (rdkafka build)
         run: sudo apt-get update && sudo apt-get install -y cmake libcurl4-openssl-dev
       - uses: dtolnay/rust-toolchain@stable
@@ -92,7 +92,7 @@ jobs:
     name: BDD Scenario Tests (Server)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install system deps (rdkafka build)
         run: sudo apt-get update && sudo apt-get install -y cmake libcurl4-openssl-dev
       - uses: dtolnay/rust-toolchain@stable
@@ -104,7 +104,7 @@ jobs:
     name: Emitter Round-Trip Tests (Linux only)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install system deps (rdkafka build)
         run: sudo apt-get update && sudo apt-get install -y cmake libcurl4-openssl-dev
       - uses: dtolnay/rust-toolchain@stable
@@ -116,7 +116,7 @@ jobs:
     name: Documentation
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install system deps (rdkafka build)
         run: sudo apt-get update && sudo apt-get install -y cmake libcurl4-openssl-dev
       - uses: dtolnay/rust-toolchain@stable
@@ -129,14 +129,14 @@ jobs:
     name: Cargo Deny
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: EmbarkStudios/cargo-deny-action@v2
 
   careful:
     name: Cargo Careful
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install system deps (rdkafka build)
         run: sudo apt-get update && sudo apt-get install -y cmake libcurl4-openssl-dev
       - uses: dtolnay/rust-toolchain@nightly
@@ -148,7 +148,7 @@ jobs:
     name: Property Tests (Bolero)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install system deps (rdkafka build)
         run: sudo apt-get update && sudo apt-get install -y cmake libcurl4-openssl-dev
       - uses: dtolnay/rust-toolchain@stable
@@ -174,7 +174,7 @@ jobs:
           --health-timeout 5s
           --health-retries 5
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - name: Install system deps (rdkafka build)
         run: sudo apt-get update && sudo apt-get install -y cmake libcurl4-openssl-dev
       - uses: dtolnay/rust-toolchain@nightly
